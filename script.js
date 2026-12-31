@@ -25,7 +25,7 @@
   /* ========================================================================
      Project data
      ======================================================================== */
-  const PROJECT_ORDER = ['curium', 'codistan', 'project-01', 'project-02', 'project-03', 'project-04'];
+  const PROJECT_ORDER = ['curium', 'codistan'];
 
   const PROJECTS = {
     'curium': {
@@ -69,35 +69,6 @@
       links: []
     }
   };
-
-  // Four honest placeholders until the real GitHub repositories are connected.
-  function placeholderProject(number) {
-    const num = pad2(number);
-    return {
-      title: `Project ${num}`,
-      badge: 'Project · Placeholder',
-      badgeType: 'focus',
-      tagline: 'A placeholder for a GitHub project — the problem, stack and links will be filled in from my repositories in the next update.',
-      overview: 'This slot is reserved for a real project from my GitHub. Once my repositories are connected, this card will be replaced with an actual build: the problem it solves, the data and models behind it, and what I learned making it work.',
-      points: [
-        'Placeholder — no project details have been invented for this slot.',
-        'Reserved for a repository from my GitHub, with real code and a README to link to.',
-        'Will cover the problem, the data and the stack used to solve it.',
-        'Will include a short, honest write-up of what worked and what did not.'
-      ],
-      facts: [
-        ['Role', 'To be added'],
-        ['Stack', 'To be added'],
-        ['Links', 'GitHub coming soon'],
-        ['Type', 'Real project · placeholder']
-      ],
-      links: []
-    };
-  }
-
-  ['project-01', 'project-02', 'project-03', 'project-04'].forEach((key, index) => {
-    PROJECTS[key] = placeholderProject(index + 1);
-  });
 
   /* ========================================================================
      Preview scaling — every mock-up is drawn on a 360 × 200 canvas and scaled
@@ -435,7 +406,7 @@
      Search palette
      ======================================================================== */
   const SEARCH_ITEMS = [
-    { group: 'Jump to', label: 'Selected work', hint: 'Experience & project placeholders', icon: 'layers', type: 'section', value: '#work', keywords: 'projects portfolio work experience curium codistan carousel cards' },
+    { group: 'Jump to', label: 'Selected work', hint: 'Experience & GitHub projects', icon: 'layers', type: 'section', value: '#work', keywords: 'projects portfolio work experience curium codistan carousel cards' },
     { group: 'Jump to', label: 'About', hint: 'Bio, education & quick facts', icon: 'user', type: 'section', value: '#about', keywords: 'bio me profile education giki university background story' },
     { group: 'Jump to', label: 'Notes', hint: 'Field notes on LiDAR, pipelines & LLMs', icon: 'pen', type: 'section', value: '#notes', keywords: 'writing journal blog posts read lidar dashboards llm' },
     { group: 'Jump to', label: 'Skills', hint: 'Python, data engineering & more', icon: 'code', type: 'section', value: '#toolkit', keywords: 'skills toolkit tools python sql mongodb sqlite open3d lidar machine learning llms dashboards data structures certifications' },
