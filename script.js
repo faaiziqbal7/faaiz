@@ -25,7 +25,7 @@
   /* ========================================================================
      Project data
      ======================================================================== */
-  const PROJECT_ORDER = ['p01', 'p02', 'p03', 'p04', 'p05', 'p06', 'p07', 'p08', 'p09', 'p10'];
+  const PROJECT_ORDER = ['p01', 'p02', 'p03', 'p04', 'p05', 'p06', 'p07', 'p08', 'p09', 'p10', 'p11'];
 
   const PROJECTS = {
     'p01': {
@@ -178,6 +178,20 @@
       ],
       facts: [['Role', 'Personal project'], ['Stack', 'Python · Open3D · Parquet'], ['Status', 'Public repository'], ['Links', 'GitHub']],
       links: [{ label: 'GitHub', url: 'https://github.com/faaiziqbal7/lidar-preprocessing-pipeline' }]
+    },
+    'p11': {
+      title: 'Intelligent Crowd Analytics using LiDAR and LLMs',
+      badge: 'Project · Curium',
+      badgeType: 'project',
+      tagline: 'An indoor LiDAR crowd monitoring system with plain-English questions answered by an LLM.',
+      overview: 'Developed an indoor monitoring system that uses LiDAR sensors to count and track crowds. Built a full data pipeline to detect pedestrians, view data, and store information. Integrated GPT-4 Turbo so users can ask questions in plain English and instantly get helpful charts.',
+      points: [
+        'Processed and analyzed large-scale LiDAR point cloud datasets with Python for crowd analytics and pedestrian movement analysis.',
+        'Developed 3D visualization workflows in Open3D to support annotation, validation and interpretation of sensing data.',
+        'Researched LLM integration for natural-language querying of historical crowd and footfall information.'
+      ],
+      facts: [['Role', 'Intern · Curium Pte Ltd'], ['Period', 'Jun 2025 — Aug 2025'], ['Stack', 'Python · Open3D · LiDAR · GPT-4 Turbo'], ['Status', 'Company project']],
+      links: []
     },
     'curium': {
       title: 'Curium — AI Engineer',
