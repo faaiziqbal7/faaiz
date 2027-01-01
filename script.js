@@ -25,7 +25,7 @@
   /* ========================================================================
      Project data
      ======================================================================== */
-  const PROJECT_ORDER = ['p01', 'p02', 'p03', 'p04', 'p05', 'p06', 'p07', 'p08', 'p09', 'p10', 'p11'];
+  const PROJECT_ORDER = ['p01', 'p02', 'p03', 'p04', 'p05', 'p06', 'p07', 'p08', 'p09', 'p10', 'p11', 'p12', 'p13', 'p14'];
 
   const PROJECTS = {
     'p01': {
@@ -192,6 +192,51 @@
       ],
       facts: [['Role', 'Intern · Curium Pte Ltd'], ['Period', 'Jun 2025 — Aug 2025'], ['Stack', 'Python · Open3D · LiDAR · GPT-4 Turbo'], ['Status', 'Company project']],
       links: []
+    },
+    'p12': {
+      title: 'Codistan Hybrid Recommender',
+      badge: 'Project · GitHub',
+      badgeType: 'project',
+      tagline: 'Recommendations that blend collaborative filtering with genre matching.',
+      overview: 'A hybrid recommender built to match the recommendation work at Codistan Ventures. It combines SVD collaborative filtering with content-based genre matching, and compares both against a popularity baseline.',
+      points: [
+        'Truncated SVD on the user-item rating matrix learns patterns from what users rated.',
+        'Genre matching scores items against the genres each user rated highly.',
+        'A popularity baseline handles new users and gives a fair comparison.',
+        'A precision@k helper supports evaluation on a held-out split.'
+      ],
+      facts: [['Role', 'Personal project'], ['Stack', 'Python · SVD · scikit-learn'], ['Status', 'Public repository'], ['Links', 'GitHub']],
+      links: [{ label: 'GitHub', url: 'https://github.com/faaiziqbal7/codistan-hybrid-recommender' }]
+    },
+    'p13': {
+      title: 'Historical Data Query Assistant',
+      badge: 'Project · GitHub',
+      badgeType: 'project',
+      tagline: 'Plain-English questions turned into checked, read-only SQL.',
+      overview: 'Lets non-technical users ask questions about historical data. An LLM writes a SQL query, a guard checks it, and it runs on a read-only connection, so the model never gets write access.',
+      points: [
+        'The question and table schema go to the LLM, which returns one SQL query.',
+        'The guard accepts only a single SELECT and blocks write keywords.',
+        'Queries run on a read-only SQLite connection, capped at 500 rows.',
+        'Generated queries are logged so wrong answers can be reviewed.'
+      ],
+      facts: [['Role', 'Personal project'], ['Stack', 'Python · SQLite · LLM'], ['Status', 'Public repository'], ['Links', 'GitHub']],
+      links: [{ label: 'GitHub', url: 'https://github.com/faaiziqbal7/historical-data-sql-assistant' }]
+    },
+    'p14': {
+      title: 'E-commerce Support Chatbot',
+      badge: 'Project · GitHub',
+      badgeType: 'project',
+      tagline: 'A store assistant for orders, products, recommendations and escalation.',
+      overview: 'A customer support assistant for an online store, based on the chatbot work at Codistan Ventures. It answers order and product questions, recommends products, and uses an LLM for other requests, offering escalation to a person when needed.',
+      points: [
+        'Order status lookup by 4-digit order number.',
+        'Product price and availability answers from the catalogue.',
+        'Recommendations by category.',
+        'An LLM answers other questions when an API key is set, and hands off to support otherwise.'
+      ],
+      facts: [['Role', 'Personal project'], ['Stack', 'Python · LLM'], ['Status', 'Public repository'], ['Links', 'GitHub']],
+      links: [{ label: 'GitHub', url: 'https://github.com/faaiziqbal7/ecommerce-support-chatbot' }]
     },
     'curium': {
       title: 'Curium — AI Engineer',
