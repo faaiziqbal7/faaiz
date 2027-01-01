@@ -25,9 +25,160 @@
   /* ========================================================================
      Project data
      ======================================================================== */
-  const PROJECT_ORDER = ['curium', 'codistan'];
+  const PROJECT_ORDER = ['p01', 'p02', 'p03', 'p04', 'p05', 'p06', 'p07', 'p08', 'p09', 'p10'];
 
   const PROJECTS = {
+    'p01': {
+      title: 'Footfall Forecasting',
+      badge: 'Project · GitHub',
+      badgeType: 'project',
+      tagline: 'Forecasts hourly footfall per zone and scores it with a rolling backtest against a seasonal baseline.',
+      overview: "Forecasts the next day's hourly footfall for each zone, then measures how accurate those forecasts were on days the model never saw.",
+      points: [
+        'Rolling-origin backtest: each day is forecast using only the days before it.',
+        'Compares a seasonal-naive baseline with Holt-Winters exponential smoothing (weekly season).',
+        "Scores with MAE and WAPE; WAPE stays stable when a zone's count is zero.",
+        'Tested on 70 days of synthetic data across four zones, with a lunchtime peak.'
+      ],
+      facts: [['Role', 'Personal project'], ['Stack', 'Python · Holt-Winters · MAE / WAPE'], ['Status', 'Public repository'], ['Links', 'GitHub']],
+      links: [{ label: 'GitHub', url: 'https://github.com/faaiziqbal7/footfall-forecasting' }]
+    },
+    'p02': {
+      title: 'Footfall Anomaly Detection',
+      badge: 'Project · GitHub',
+      badgeType: 'project',
+      tagline: "Learns each zone's normal count per hour and flags unusual footfall readings, with the expected range and reason for each alert.",
+      overview: 'Learns the normal count for each zone at each hour of the day, then flags readings that break that pattern. Every alert states the expected range and why it was raised.',
+      points: [
+        'The baseline per zone and hour uses median and MAD, so a few spikes do not shift it.',
+        'A reading is flagged only when its robust z-score exceeds 4 and it differs from the median by at least 3 people.',
+        'A zero-run rule flags six or more zero readings in a busy zone as a possible sensor fault.',
+        "Hours with too little history fall back to the zone's all-hours median."
+      ],
+      facts: [['Role', 'Personal project'], ['Stack', 'Python · Robust statistics'], ['Status', 'Public repository'], ['Links', 'GitHub']],
+      links: [{ label: 'GitHub', url: 'https://github.com/faaiziqbal7/footfall-anomaly-detection' }]
+    },
+    'p03': {
+      title: 'Vision LLM Insight Assistant',
+      badge: 'Project · GitHub',
+      badgeType: 'project',
+      tagline: 'People detection and tracking in fixed-camera video, with a structured log and an LLM that answers questions from a privacy-safe summary.',
+      overview: 'Detects people in fixed-camera video, tracks them across frames and writes a structured log. A language model writes a report and answers questions from a summary of that log. It never sees the images.',
+      points: [
+        "OpenCV's built-in HOG pedestrian detector runs on every fifth frame, with no model download.",
+        'A simple tracker links detections across frames so one person is not counted repeatedly.',
+        'The frame log holds time, count, track IDs and boxes, with no image data.',
+        'Without an API key, a template writes the report instead of a language model.',
+        'Known limitation: duplicate boxes can inflate the peak count.'
+      ],
+      facts: [['Role', 'Personal project'], ['Stack', 'Python · OpenCV · LLM summaries'], ['Status', 'Public repository'], ['Links', 'GitHub']],
+      links: [{ label: 'GitHub', url: 'https://github.com/faaiziqbal7/vision-llm-insight-assistant' }]
+    },
+    'p04': {
+      title: 'Footfall Analytics Dashboard',
+      badge: 'Project · GitHub',
+      badgeType: 'project',
+      tagline: 'Interactive footfall analytics dashboard: KPIs, trends, heatmap, filters, CSV export, with small-group suppression.',
+      overview: 'An interactive Streamlit dashboard for footfall counts. Filter by zone, date and hour, then read the headline numbers, trends, shares and heatmap, and download the filtered data as CSV.',
+      points: [
+        'KPI cards for total people, average per reading, busiest zone and peak hour.',
+        'Trend lines by zone, a share-by-zone chart and an hour-by-zone heatmap.',
+        'Privacy threshold: a group is shown only if it is built from at least k = 3 readings.',
+        'CSV download of the filtered hourly data, with hidden groups removed.'
+      ],
+      facts: [['Role', 'Personal project'], ['Stack', 'Python · Streamlit'], ['Status', 'Public repository'], ['Links', 'GitHub']],
+      links: [{ label: 'GitHub', url: 'https://github.com/faaiziqbal7/footfall-analytics-dashboard' }]
+    },
+    'p05': {
+      title: 'Recommendation System',
+      badge: 'Project · GitHub',
+      badgeType: 'project',
+      tagline: 'Hybrid recommender: SVD collaborative filtering plus genre content matching, with popularity baseline, evaluation, and Streamlit demo.',
+      overview: 'A hybrid recommender that blends collaborative filtering (matrix factorisation on who rated what) with content-based genre matching. Results are checked against a popularity baseline and served in a Streamlit app.',
+      points: [
+        'SVD collaborative filtering learns from who rated what.',
+        "Content-based matching compares each viewer's favourite genres with each film.",
+        'Evaluated with Precision@10, Recall@10 and NDCG@10 on a time-based held-out split.',
+        'Both personalised methods beat popularity; on synthetic data the hybrid is level with genre matching.'
+      ],
+      facts: [['Role', 'Personal project'], ['Stack', 'Python · SVD · Streamlit'], ['Status', 'Public repository'], ['Links', 'GitHub']],
+      links: [{ label: 'GitHub', url: 'https://github.com/faaiziqbal7/recommendation-system' }]
+    },
+    'p06': {
+      title: 'ETL Pipeline: Mongo to SQLite',
+      badge: 'Project · GitHub',
+      badgeType: 'project',
+      tagline: 'ETL pipeline: JSON-lines to MongoDB (validate, quarantine) to a normalised SQLite warehouse, idempotent re-runs.',
+      overview: 'Loads raw JSON-lines sensor records into MongoDB, validates and cleans them, and writes a normalised SQLite warehouse. Re-running on the same input does not create duplicates.',
+      points: [
+        'Extract: records are upserted into MongoDB by record ID, and invalid lines are kept too.',
+        'Validate: failing records go to a quarantine collection with the reason they failed.',
+        'Transform: timestamps converted to UTC, zone codes cleaned, duplicates dropped.',
+        'Load: upserts into SQLite with foreign keys enforced, plus a run log and a data-quality report.'
+      ],
+      facts: [['Role', 'Personal project'], ['Stack', 'Python · MongoDB · SQLite'], ['Status', 'Public repository'], ['Links', 'GitHub']],
+      links: [{ label: 'GitHub', url: 'https://github.com/faaiziqbal7/etl-pipeline-mongo-sqlite' }]
+    },
+    'p07': {
+      title: 'Natural Language Footfall Queries',
+      badge: 'Project · GitHub',
+      badgeType: 'project',
+      tagline: 'Ask questions about footfall counts in plain English; the LLM writes SQL that is checked and run read-only.',
+      overview: 'Ask footfall questions in plain English. An LLM writes the SQL, the SQL is checked before it runs, and the result is explained in plain language. The SQL is shown with every answer.',
+      points: [
+        'Guard: only a single SELECT on the footfall table, with no comments or write keywords, and a row limit.',
+        'Queries run on a read-only connection.',
+        'Counts below k = 3 are hidden, following the privacy rule from the people-analytics project.',
+        'Only aggregated counts are sent to the model.'
+      ],
+      facts: [['Role', 'Personal project'], ['Stack', 'Python · SQLite · LLM'], ['Status', 'Public repository'], ['Links', 'GitHub']],
+      links: [{ label: 'GitHub', url: 'https://github.com/faaiziqbal7/natural-language-footfall-queries' }]
+    },
+    'p08': {
+      title: 'Privacy-Preserving People Analytics',
+      badge: 'Project · GitHub',
+      badgeType: 'project',
+      tagline: 'Anonymous, grid-level people counts from LiDAR frames with k-threshold suppression.',
+      overview: 'Turns 3D LiDAR frames into anonymous, grid-level people counts. Raw points and exact positions never leave the pipeline.',
+      points: [
+        'Each person is reduced to a centroid, snapped to a grid cell (0.5 m by default).',
+        'The output has no point data and no per-person IDs.',
+        'k-threshold suppression: cells with fewer than k = 3 people in a window are dropped.',
+        'An audit report lists what was published and suppressed. It reduces identifiability; it is not a legal guarantee of anonymity.'
+      ],
+      facts: [['Role', 'Personal project'], ['Stack', 'Python · LiDAR'], ['Status', 'Public repository'], ['Links', 'GitHub']],
+      links: [{ label: 'GitHub', url: 'https://github.com/faaiziqbal7/privacy-preserving-people-analytics' }]
+    },
+    'p09': {
+      title: 'LiDAR Crowd Counter',
+      badge: 'Project · GitHub',
+      badgeType: 'project',
+      tagline: 'Counts people in 3D LiDAR point clouds: RANSAC ground removal, DBSCAN clustering, person-size filtering.',
+      overview: 'Counts people in 3D LiDAR point clouds, frame by frame. It removes the ground, clusters what is left, keeps only person-sized clusters and writes one count per frame to CSV.',
+      points: [
+        'Ground removal by fitting a horizontal plane with RANSAC.',
+        'Clustering with DBSCAN in Open3D.',
+        'Clusters are kept only if they are 1.0–2.2 m tall and at most 1.0 m wide.',
+        'Walls, tables and other large or flat objects are rejected by the same filter.'
+      ],
+      facts: [['Role', 'Personal project'], ['Stack', 'Python · Open3D · RANSAC · DBSCAN'], ['Status', 'Public repository'], ['Links', 'GitHub']],
+      links: [{ label: 'GitHub', url: 'https://github.com/faaiziqbal7/lidar-crowd-counter' }]
+    },
+    'p10': {
+      title: 'LiDAR Preprocessing Pipeline',
+      badge: 'Project · GitHub',
+      badgeType: 'project',
+      tagline: 'Cleans raw 3D LiDAR frames: voxel downsampling, outlier removal, RANSAC ground removal, exports to Parquet/CSV.',
+      overview: 'Cleans raw 3D LiDAR frames and turns them into structured tables. Each frame is downsampled, stray points are removed, the floor is taken out, and the result is exported with a height for every point.',
+      points: [
+        'Voxel downsampling keeps one averaged point per small cube of space.',
+        'Statistical outlier removal runs while the floor is still present, so stray points stand out.',
+        'Ground removal by RANSAC, refitted by least squares to its inliers.',
+        'Exports frame, x, y, z and height rows to Parquet or CSV, plus a summary of points kept at each step.'
+      ],
+      facts: [['Role', 'Personal project'], ['Stack', 'Python · Open3D · Parquet'], ['Status', 'Public repository'], ['Links', 'GitHub']],
+      links: [{ label: 'GitHub', url: 'https://github.com/faaiziqbal7/lidar-preprocessing-pipeline' }]
+    },
     'curium': {
       title: 'Curium — AI Engineer',
       badge: 'Experience · Singapore',
@@ -347,7 +498,6 @@
         anchor.target = '_blank';
         anchor.rel = 'noopener noreferrer';
         anchor.innerHTML = `
-          <svg class="icon icon-fill" aria-hidden="true"><use href="#i-linkedin"></use></svg>
           <span>${escapeHtml(link.label)}</span>
           <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg>
         `;
@@ -406,7 +556,7 @@
      Search palette
      ======================================================================== */
   const SEARCH_ITEMS = [
-    { group: 'Jump to', label: 'Selected work', hint: 'Experience & GitHub projects', icon: 'layers', type: 'section', value: '#work', keywords: 'projects portfolio work experience curium codistan carousel cards' },
+    { group: 'Jump to', label: 'Projects', hint: 'Experience & GitHub projects', icon: 'layers', type: 'section', value: '#work', keywords: 'projects portfolio work experience curium codistan carousel cards' },
     { group: 'Jump to', label: 'About', hint: 'Bio, education & quick facts', icon: 'user', type: 'section', value: '#about', keywords: 'bio me profile education giki university background story' },
     { group: 'Jump to', label: 'Notes', hint: 'Field notes on LiDAR, pipelines & LLMs', icon: 'pen', type: 'section', value: '#notes', keywords: 'writing journal blog posts read lidar dashboards llm' },
     { group: 'Jump to', label: 'Skills', hint: 'Python, data engineering & more', icon: 'code', type: 'section', value: '#toolkit', keywords: 'skills toolkit tools python sql mongodb sqlite open3d lidar machine learning llms dashboards data structures certifications' },
